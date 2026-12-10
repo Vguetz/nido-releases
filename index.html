@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nido: your coding agents, side by side</title>
+  <meta name="description" content="Nido is a desktop app that runs Claude Code, Codex, Gemini CLI and OpenCode in one window, on the same project. For Windows, and for Mac in beta.">
+  <meta name="theme-color" content="#eceef1">
+  <meta property="og:title" content="Nido: your coding agents, side by side">
+  <meta property="og:description" content="Claude Code, Codex, Gemini CLI and OpenCode in one window, on the same project.">
+  <meta property="og:image" content="https://vguetz.github.io/nido-releases/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="nido.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="eggs" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="name" href="#main">Nido</a>
+    <nav aria-label="Page">
+      <a href="#handoff">Hand-off</a>
+      <a href="#review">Review</a>
+      <a href="#keyboard">Keyboard</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="h-hero">
+      <div class="hero-copy">
+        <h1 id="h-hero">Your agents,<br>side by side.</h1>
+        <div class="get">
+          <p>Nido is a desktop app that runs Claude Code, Codex, Gemini CLI and OpenCode in one window, on the same project.</p>
+          <div class="get-row">
+            <a class="btn" data-download href="https://github.com/Vguetz/nido-releases/releases/latest">Download for Windows</a>
+            <a class="more" data-mac-link href="#download">Mac beta</a>
+          </div>
+        </div>
+      </div>
+      <div class="hit" aria-hidden="true"></div>
+      <div class="agents" role="group" aria-label="See each agent in Nido. Keys 1 to 4 work too.">
+        <button type="button" class="tag" data-agent="claude" aria-pressed="false"><kbd>1</kbd>Claude Code</button>
+        <button type="button" class="tag" data-agent="codex" aria-pressed="false"><kbd>2</kbd>Codex</button>
+        <button type="button" class="tag" data-agent="gemini" aria-pressed="false"><kbd>3</kbd>Gemini CLI</button>
+        <button type="button" class="tag" data-agent="opencode" aria-pressed="false"><kbd>4</kbd>OpenCode</button>
+      </div>
+      <div class="panes">
+        <img class="pane" data-pane="claude" src="img/claude.webp" width="1206" height="1500" alt="Claude Code in Nido. It changed route.js and route.test.js, and asks before running npm test.">
+        <img class="pane" data-pane="codex" src="img/codex.webp" width="1206" height="1500" alt="Codex in Nido, on its first run: it offers to sign in with ChatGPT, a device code or an API key.">
+        <img class="pane" data-pane="gemini" src="img/gemini.webp" width="1206" height="1500" alt="Gemini CLI in Nido, asking whether to trust the project's folder.">
+        <img class="pane" data-pane="opencode" src="img/opencode.webp" width="1206" height="1500" alt="OpenCode in Nido, listing three things that could break in the file Claude Code just changed.">
+      </div>
+    </section>
+
+    <section class="handoff" id="handoff" aria-labelledby="h-handoff">
+      <div class="stage-copy">
+        <div class="stage-words">
+          <h2 id="h-handoff">One agent stops.<br>Another picks it up.</h2>
+          <p>Press <span class="keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></span> and choose who goes next. Nido writes down the goal, what was done and what is still open, and the next agent starts by reading it.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <article class="brief" aria-label="A hand-off written by Nido">
+          <h3>Hand-off from Claude Code</h3>
+          <h4>Goal</h4>
+          <p>Stops can cost different amounts now. Make route() find the cheapest way, and test it.</p>
+          <h4>Files changed</h4>
+          <ul><li><code>src/route.js</code> (written)</li><li><code>src/route.test.js</code> (1 edit)</li></ul>
+          <h4>Still open</h4>
+          <p>It was waiting for permission to run <code>npm test</code>, not answered yet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ask" id="ask" aria-labelledby="h-ask">
+      <div class="ask-copy">
+        <h2 id="h-ask">It asks first. You answer with one key.</h2>
+        <p>Claude Code can edit files on its own and still check with you before running a command. You decide how much it does alone.</p>
+        <p class="ask-try" id="ask-try">Here, Claude wants to run the tests.<span class="with-keys"> Press 1, as you would in Nido.</span></p>
+        <p class="ask-try" id="ask-done" hidden>All 7 tests pass.</p>
+        <div class="ask-row">
+          <button type="button" class="btn" data-yes aria-controls="ask-shot"><kbd>1</kbd><span data-yes-text>Yes, run them</span></button>
+        </div>
+      </div>
+      <div class="ask-shot" id="ask-shot" aria-live="polite">
+        <img data-before src="img/claude.webp" width="1206" height="1500" loading="lazy" alt="Claude wants to run npm test. The answers are 1 for yes, 2 for yes and don't ask again, 3 for no.">
+        <img data-after src="img/done.webp" width="1206" height="1500" loading="lazy" alt="Claude Code's answer: route() now finds the cheapest way between two stops, and all 7 tests pass.">
+      </div>
+    </section>
+
+    <section class="review" id="review" aria-labelledby="h-review">
+      <div class="review-copy">
+        <h2 id="h-review">Read what changed, line by line. Keep it or put it back.</h2>
+        <p>Every file an agent touched opens in Nido's editor, with what it removed and what it wrote. Fix something by hand or revert it, right there.</p>
+      </div>
+      <img src="img/review.webp" width="2016" height="1284" loading="lazy" alt="Nido's editor showing route.js: the lines Claude Code removed in red, the ones it wrote in green, and buttons to revert and save.">
+    </section>
+
+    <section class="keyboard" id="keyboard" aria-labelledby="h-keyboard">
+      <h2 id="h-keyboard">You can leave the mouse alone.</h2>
+      <p class="keyboard-try">These are the shortcuts you'll use most.<span class="with-keys"> Press one and it lights up here.</span></p>
+      <ul class="shortcuts">
+        <li data-combo="ctrl+shift+a"><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd></span>Start an agent</li>
+        <li data-combo="ctrl+shift+d"><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></span>Open a terminal next to it</li>
+        <li data-combo="ctrl+shift+arrowright"><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>→</kbd></span>Move to the next pane</li>
+        <li data-combo="ctrl+shift+h"><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></span>Hand off to another agent</li>
+        <li data-combo="ctrl+shift+o"><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd></span>Open any file</li>
+        <li data-combo="ctrl+shift+p"><span class="keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></span>Find everything else</li>
+        <li data-combo="ctrl+alt+ "><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></span>Ask an agent from any other app</li>
+      </ul>
+    </section>
+
+    <section class="rest" aria-labelledby="h-rest">
+      <h2 id="h-rest">The rest of the work is in the same window.</h2>
+      <dl>
+        <div><dt>Terminals</dt><dd>Each command and its output stay together, so you can tell at a glance what passed and what failed.</dd></div>
+        <div><dt>A code editor</dt><dd>It uses the language servers VS Code uses: completions, errors, go to definition, rename.</dd></div>
+        <div><dt>SQL Server</dt><dd>Connect, jump to a table by name and follow its foreign keys. Read only for now.</dd></div>
+        <div><dt>Notes</dt><dd>Pinned to lines of code and saved in the project, in <code>.nido/notes.json</code>.</dd></div>
+        <div><dt>When you're somewhere else</dt><dd>Nido tells you when an agent finishes or needs an answer. On Windows you can approve from the notification.</dd></div>
+      </dl>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="h-download">
+      <div class="dl-copy">
+        <h2 id="h-download">Get Nido.</h2>
+        <div class="dl-cols">
+          <div>
+            <a class="btn" data-download href="https://github.com/Vguetz/nido-releases/releases/latest">Download for Windows</a>
+            <p><span data-version>Latest version</span>. Updates itself.</p>
+          </div>
+          <div data-mac-beta>
+            <a class="btn line" href="https://github.com/Vguetz/nido-releases/releases/download/mac-beta/Nido-mac.dmg">Download for Mac, beta</a>
+            <p>Apple Silicon (M1 or later), macOS 13.3 or later.</p>
+            <details>
+              <summary>How to open it the first time</summary>
+              <p>Drag Nido to Applications and open it. macOS will stop it, because the beta isn't signed by Apple yet. Go to System Settings, Privacy &amp; Security, and choose Open Anyway. It only asks once.</p>
+            </details>
+          </div>
+        </div>
+        <p class="first">Never used a coding agent? Start with OpenCode, which has free models, or Gemini CLI with a free API key. If one isn't on your computer, Nido installs it for you.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>The markings on the eggs are real. Guillemots lay theirs on crowded cliffs, each marked differently, and that helps a pair find its own. They come from plate 25 of Henry Seebohm's <cite>Eggs of British Birds</cite>, 1896.</p>
+    <nav aria-label="Links">
+      <a href="https://github.com/Vguetz/nido-releases/releases">All versions</a>
+      <a href="https://github.com/Vguetz/nido-releases/issues">Feedback</a>
+    </nav>
+  </footer>
+</body>
+</html>

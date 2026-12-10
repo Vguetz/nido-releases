@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1b17"/>
+      <stop offset="1" stop-color="#0c0c0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="380" r="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb86a" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffb86a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="egg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe2b0"/>
+      <stop offset="1" stop-color="#ec9a45"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="url(#bg)"/>
+  <rect x="64.5" y="64.5" width="895" height="895" rx="219.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/>
+  <circle cx="512" cy="380" r="310" fill="url(#glow)"/>
+  <!-- the spark: an idea getting out -->
+  <path d="M512 196 Q520 250 566 258 Q520 266 512 320 Q504 266 458 258 Q504 250 512 196Z" fill="#fff1d6"/>
+  <circle cx="608" cy="214" r="11" fill="#fff1d6" fill-opacity=".7"/>
+  <circle cx="418" cy="300" r="8" fill="#fff1d6" fill-opacity=".5"/>
+  <!-- the egg, cracking open -->
+  <ellipse cx="512" cy="528" rx="128" ry="160" fill="url(#egg)"/>
+  <path d="M400 466 L444 442 L474 476 L510 436 L546 474 L580 444 L624 466" fill="none" stroke="#5a3410" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- the nest: woven twigs, holding the egg -->
+  <path d="M214 592 C 262 820, 762 820, 810 592 C 700 662, 324 662, 214 592 Z" fill="#efe6d4" stroke="#efe6d4" stroke-width="22" stroke-linejoin="round"/>
+  <g fill="none" stroke="#8f8170" stroke-linecap="round" stroke-width="11">
+    <path d="M262 660 C 390 712, 560 724, 700 676"/>
+    <path d="M330 700 C 450 678, 640 700, 760 652"/>
+    <path d="M322 748 C 450 730, 580 742, 690 760"/>
+  </g>
+</svg>
